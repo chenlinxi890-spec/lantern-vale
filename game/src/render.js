@@ -222,10 +222,17 @@ function drawHorse(ctx, s, cam) {
     ctx.lineTo(x + (dx + Math.sin(s.player.walkPhase * 1.4 + ph) * (gallop ? 13 : 2)) * f, y + 34); ctx.stroke();
   }
   ctx.fillStyle = '#8a5f3a';
-  ctx.beginPath(); ctx.ellipse(x, y, 54, 27, 0, 0, 7); ctx.fill();
-  ctx.beginPath(); ctx.ellipse(x + 56 * f, y - 26, 24, 14, f * -0.5, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(x, y, 56, 27, 0, 0, 7); ctx.fill();
+  // Neck and head held high so Bracken reads as a horse, not a barrel.
+  ctx.beginPath();
+  ctx.moveTo(x + 34 * f, y - 6); ctx.lineTo(x + 62 * f, y - 44);
+  ctx.lineTo(x + 84 * f, y - 34); ctx.lineTo(x + 58 * f, y + 8);
+  ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(x + 80 * f, y - 38, 21, 12, f * 0.45, 0, 7); ctx.fill();
+  ctx.fillStyle = '#2e2118';
+  ctx.beginPath(); ctx.arc(x + 72 * f, y - 44, 3.4, 0, 7); ctx.fill();
   ctx.fillStyle = '#5f3f24';
-  ctx.beginPath(); ctx.ellipse(x + 40 * f, y - 30, 26, 10, f * -0.7, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(x + 46 * f, y - 34, 27, 10, f * -0.85, 0, 7); ctx.fill();
   ctx.fillRect(x - 58 * f - 4, y - 18, 9, 40);
   ctx.fillStyle = '#b5523f'; ctx.fillRect(x - 24, y - 26, 48, 17);
   if (s.player.mode !== 'horse') {
@@ -453,7 +460,7 @@ export function drawHud(ctx, s, vw, vh) {
   const p = s.player;
   // Title + vitals, top-left.
   ctx.fillStyle = 'rgba(20,28,36,0.78)';
-  roundRect(ctx, 18, 18, 342, 118, 16); ctx.fill();
+  roundRect(ctx, 18, 18, 342, 138, 16); ctx.fill();
   ctx.textAlign = 'left'; ctx.fillStyle = '#ffdf9e';
   ctx.font = 'bold 27px Georgia, serif';
   ctx.fillText('Lantern Vale', 38, 56);
@@ -470,7 +477,7 @@ export function drawHud(ctx, s, vw, vh) {
   bar(92, p.hp / 100, '#e86a5a', `${Math.ceil(p.hp)} hp`);
   bar(112, p.stamina / 100, '#7fb069', 'stamina');
   ctx.fillStyle = '#ffcf4c'; ctx.font = 'bold 16px system-ui';
-  ctx.fillText(`◉ ${p.coins} coin   ◆ ${p.shards} ember shards`, 38, 150 - 18);
+  ctx.fillText(`◉ ${p.coins} coin   ◆ ${p.shards} ember shards`, 38, 146);
 
   // Quest card, bottom-left.
   const q = QUESTS[s.quest];
@@ -493,10 +500,11 @@ export function drawHud(ctx, s, vw, vh) {
 
   if (s.showHelp) {
     ctx.fillStyle = 'rgba(20,28,36,0.78)';
-    const w = ctx.measureText(CONTROLS).width + 150;
-    roundRect(ctx, (vw - w) / 2, vh - 52, w, 36, 12); ctx.fill();
+    const w = ctx.measureText(CONTROLS).width + 56;
+    const cx = Math.max(18 + 430 + 14 + w / 2, vw / 2 + 120);
+    roundRect(ctx, cx - w / 2, vh - 52, w, 36, 12); ctx.fill();
     ctx.fillStyle = '#fff4dc'; ctx.font = '15px system-ui'; ctx.textAlign = 'center';
-    ctx.fillText(CONTROLS, vw / 2, vh - 29);
+    ctx.fillText(CONTROLS, cx, vh - 29);
     ctx.textAlign = 'left';
   }
 

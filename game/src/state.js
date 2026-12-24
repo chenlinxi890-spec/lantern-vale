@@ -14,7 +14,7 @@ export function newGame() {
       hp: 100, stamina: 100, coins: 0, shards: 0, level: 1, xp: 0,
       mode: 'foot', swing: 0, swingAngle: 0, hurtCd: 0, walkPhase: 0,
     },
-    horse: { x: 1330, y: 850, face: 1, name: 'Bracken' },
+    horse: { x: 1540, y: 880, face: 1, name: 'Bracken' }, // hitched by the farm road, clear of Bram
     boat: { x: 2300, y: 1700, angle: 0.6 },
     npcs: NPCS.map((n) => {
       const lm = landmarkById(n.at);

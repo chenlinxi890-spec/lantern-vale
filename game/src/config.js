@@ -45,7 +45,7 @@ export const QUESTS = [
   { at: 'windmill',  title: 'Sails in a Gale',     text: 'Take the miller\'s spare sailcloth up to Gale Windmill.', reward: 20 },
   { at: 'shrine',    title: 'Pines and Quiet',     text: 'Bring a lit lantern to the Pine Shrine. Mind the wolves.', reward: 30 },
   { at: 'harbour',   title: 'Down to the Reeds',   text: 'Deliver the shrine herbs to Reed Harbour. A boat waits there.', reward: 30 },
-  { at: 'lighthouse', title: 'Light the Vale',     text: 'Row or ride to the Vale Lighthouse and light the great lamp.', reward: 60 },
+  { at: 'lighthouse', title: 'Light the Vale',     text: 'Row or ride to the lighthouse. Light the great lamp.', reward: 60 },
 ];
 
 export const NPCS = [

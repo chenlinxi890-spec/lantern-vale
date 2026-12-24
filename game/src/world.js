@@ -50,8 +50,11 @@ export function buildings() {
     for (let i = 0; i < n; i++) {
       const a = (i / n) * Math.PI * 2 + hash2(lm.x, i) * 0.7;
       const r = 95 + hash2(i, lm.y) * 110;
+      let bx = lm.x + Math.cos(a) * r, by = lm.y + Math.sin(a) * r * 0.78;
+      if (inWater(bx, by)) { bx = lm.x - Math.cos(a) * r; by = lm.y - Math.sin(a) * r * 0.78; }
+      if (inWater(bx, by)) continue; // no house stands in the river
       out.push({
-        x: lm.x + Math.cos(a) * r, y: lm.y + Math.sin(a) * r * 0.78,
+        x: bx, y: by,
         w: 64 + hash2(i * 3, lm.x) * 46, h: 52 + hash2(lm.y, i * 5) * 34,
         roof: ['#a8523f', '#8f5a3a', '#6a7a8f', '#7a4a5a'][Math.floor(hash2(i, lm.x + lm.y) * 4)],
         landmark: lm.id,

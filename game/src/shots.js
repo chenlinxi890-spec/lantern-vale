@@ -24,8 +24,8 @@ export function applyShot(s, name) {
     s.toastT = 99;
   } else if (name === 'harbour') {
     s.quest = 5; s.talked = { 0: true, 1: true, 2: true, 3: true, 4: true };
-    p.x = 2520; p.y = 1830; p.mode = 'boat'; p.face = 1;
-    s.boat.x = p.x; s.boat.y = p.y; s.boat.angle = 0.55;
+    p.x = 2680; p.y = 1960; p.mode = 'boat'; p.face = 1;
+    s.boat.x = p.x; s.boat.y = p.y; s.boat.angle = 0.72;
     p.coins = 140; p.shards = 7; p.level = 3;
     s.clock = 0.78;
     s.toast = 'Dusk on the river — the lighthouse is waiting.';
